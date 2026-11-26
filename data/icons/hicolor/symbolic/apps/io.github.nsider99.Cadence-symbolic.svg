@@ -1,19 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Cadence symbolic icon (16x16), drawn in Grappa from the GNOME icon template
-  by Jakub Steiner (CC0, see the RDF metadata below).
-
-  Everything is stroked with plain black on purpose: GTK recolours symbolic
-  icons when it loads them (the RGB of every non-transparent pixel is replaced
-  with the current foreground colour, except for the success/warning/error
-  palette classes), so the glyph follows the light, dark and high-contrast
-  themes without the file knowing anything about them. Grappa's
-  gpa:stroke="foreground" markers say the same thing for the editor and are
-  ignored by librsvg.
-
-  Keep width/height/viewBox at 16 so the strokes stay on the 16px pixel grid;
-  GTK renders it bigger by itself on HiDPI screens.
--->
 <svg xmlns="http://www.w3.org/2000/svg"
      xmlns:cc="http://creativecommons.org/ns#"
      xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -22,6 +7,21 @@
      gpa:rendering="symbolic" gpa:version="1" gpa:state="0"
      gpa:state-names="outline empty"
      width="16" height="16" viewBox="0 0 16 16">
+  <!--
+    Cadence symbolic icon (16x16), drawn in Grappa from the GNOME icon template
+    by Jakub Steiner (CC0, see the RDF metadata below).
+
+    Everything is stroked with plain black on purpose: GTK recolours symbolic
+    icons when it loads them (the RGB of every non-transparent pixel is replaced
+    with the current foreground colour, except for the success/warning/error
+    palette classes), so the glyph follows the light, dark and high-contrast
+    themes without the file knowing anything about them. Grappa's
+    gpa:stroke="foreground" markers say the same thing for the editor and are
+    ignored by librsvg.
+
+    Keep width/height/viewBox at 16 so the strokes stay on the 16px pixel grid;
+    GTK renders it bigger by itself on HiDPI screens.
+  -->
   <title>Cadence</title>
   <metadata>
     <rdf:RDF>

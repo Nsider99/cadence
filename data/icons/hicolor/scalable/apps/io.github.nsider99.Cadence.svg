@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Cadence app icon.
-
-  The artwork is laid out around a 104x104 tile centred on (72, 80) and the
-  outer group maps that onto the 128x128 icon grid, scaling it slightly so the
-  overhanging ruler still fits inside the canvas. Keep the canvas square
-  (width == height) and the art centred: GNOME scales the drawing to fit the
-  icon slot, so an off-centre canvas makes the icon look crooked.
-
-  There is deliberately no transform-origin / transform-box anywhere: librsvg
-  (GTK, GNOME Shell, Flathub) ignores transform-origin on the transform
-  attribute while Boxy SVG honours it, so those properties make the icon look
-  different in the editor and in the app. Every origin is pre-multiplied into
-  the matrices: translate(64 64) scale(0.94) translate(-72 -80).
-
-  The Adwaita template guides (dashed alignment aids, the "Hicolor"/"Symbolic"
-  labels and the 16x16 symbolic cell) are kept in #template-guides so the
-  artwork can still be checked and the symbolic icon drawn in the same
-  document. That group is display="none": librsvg skips it entirely, so the
-  guides never end up in the rendered icon, but Boxy still lists the layers and
-  you can switch them on while drawing. Keep it hidden when you save.
--->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com"
      width="128" height="128" viewBox="0 0 128 128">
+  <!--
+    Cadence app icon.
+
+    The artwork is laid out around a 104x104 tile centred on (72, 80) and the
+    outer group maps that onto the 128x128 icon grid, scaling it slightly so the
+    overhanging ruler still fits inside the canvas. Keep the canvas square
+    (width == height) and the art centred: GNOME scales the drawing to fit the
+    icon slot, so an off-centre canvas makes the icon look crooked.
+
+    There is deliberately no transform-origin / transform-box anywhere: librsvg
+    (GTK, GNOME Shell, Flathub) ignores transform-origin on the transform
+    attribute while Boxy SVG honours it, so those properties make the icon look
+    different in the editor and in the app. Every origin is pre-multiplied into
+    the matrices: translate(64 64) scale(0.94) translate(-72 -80).
+
+    The Adwaita template guides (dashed alignment aids, the "Hicolor"/"Symbolic"
+    labels and the 16x16 symbolic cell) are kept in #template-guides so the
+    artwork can still be checked and the symbolic icon drawn in the same
+    document. That group is display="none": librsvg skips it entirely, so the
+    guides never end up in the rendered icon, but Boxy still lists the layers and
+    you can switch them on while drawing. Keep it hidden when you save.
+  -->
   <title>Cadence</title>
   <defs>
   <pattern x="0" y="0" width="25" height="25" patternUnits="userSpaceOnUse" viewBox="0 0 100 100" id="pattern-0" bx:pinned="true">

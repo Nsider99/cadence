@@ -10,9 +10,28 @@ A small libadwaita app for musicians: tap a tempo, or convert a pitch shift into
 - Syncs the tapped BPM into the calculator, remembers window size, follows the system theme.
 - Keyboard shortcuts for everything (`Ctrl+K` lists them).
 
-## Build and run
+## Install
 
-Requires Python 3, GTK 4, libadwaita ≥ 1.7, meson and ninja.
+### Released bundle
+
+Every tagged release publishes a self-contained `.flatpak` on the
+[releases page](https://github.com/Nsider99/cadence/releases):
+
+```sh
+flatpak install --user ./cadence-0.1.0.flatpak
+flatpak run io.github.nsider99.Cadence
+```
+
+The bundle ships only the app: Python, GTK 4 and libadwaita come from the GNOME
+runtime it depends on, which Flatpak fetches from Flathub during installation. Cadence
+itself is not published to Flathub. Remove it again with
+`flatpak uninstall io.github.nsider99.Cadence`.
+
+### From source
+
+Requires Python 3, GTK 4, libadwaita ≥ 1.7, meson and ninja — that means Fedora 42+,
+Arch or Debian 13+. Distributions still on libadwaita 1.5, such as Ubuntu 24.04, have
+to use the bundle above.
 
 ```sh
 meson setup build --prefix="$HOME/.local"
@@ -20,17 +39,24 @@ meson install -C build
 cadence
 ```
 
-## Flatpak
+`ninja -C build uninstall` removes it again.
+
+## Building the Flatpak bundle
 
 ```sh
 flatpak install flathub org.gnome.Sdk//51 org.gnome.Platform//51
-flatpak-builder --user --install --force-clean build-flatpak io.github.nsider99.Cadence.json
-flatpak run io.github.nsider99.Cadence
+./build-bundle.sh              # -> cadence-0.1.0.flatpak
 ```
 
-The manifest builds the `v0.1.0` tag of the upstream repository, so push that tag
-before building. For local development, replace the source with
-`{"type": "dir", "path": "."}`.
+The script takes the version from `meson.build` (override with
+`./build-bundle.sh 0.2.0`), builds the manifest's git source on the `stable` branch, and
+records Flathub as the bundle's runtime source so `flatpak install` can resolve the GNOME
+runtime by itself. It needs the GNOME SDK, plus either `flatpak-builder` or the Flathub
+app `org.flatpak.Builder`, which the script falls back to.
+The manifest builds the `v0.1.0` tag of the upstream repository, so tag and push the
+release commit before building. For local development, replace the source with
+`{"type": "dir", "path": "."}` and run `flatpak-builder --user --install --force-clean
+build-flatpak io.github.nsider99.Cadence.json`.
 
 ## Publishing checklist
 
