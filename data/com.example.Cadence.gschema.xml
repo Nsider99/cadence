@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="cadence">
+  <schema id="com.example.Cadence" path="/com/example/Cadence/">
+    <key name="color-scheme" type="s">
+      <default>'system'</default>
+      <summary>Preferred color scheme</summary>
+      <description>Controls whether Cadence follows the system theme, or forces light/dark mode.</description>
+    </key>
+    <key name="sync-tapper-to-calculator" type="b">
+      <default>true</default>
+      <summary>Sync tapper BPM to calculator</summary>
+      <description>When enabled, switching to the calculator copies in the current tapped BPM.</description>
+    </key>
+    <key name="tap-reset-seconds" type="d">
+      <default>2.0</default>
+      <summary>Tap reset timeout</summary>
+      <description>Delay in seconds after which inactive tapping sessions are reset.</description>
+    </key>
+    <key name="decimal-places" type="i">
+      <default>3</default>
+      <summary>Calculator decimal places</summary>
+      <description>Number of decimal places shown for the calculated BPM.</description>
+    </key>
+    <key name="window-width" type="i">
+      <default>350</default>
+      <summary>Window width</summary>
+      <description>Last saved application window width.</description>
+    </key>
+    <key name="window-height" type="i">
+      <default>400</default>
+      <summary>Window height</summary>
+      <description>Last saved application window height.</description>
+    </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Window maximized state</summary>
+      <description>Whether the application window was maximized when last closed.</description>
+    </key>
+  </schema>
+</schemalist>

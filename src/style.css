@@ -1,0 +1,53 @@
+/* Large readouts: tapper BPM and calculator result. */
+.result-label {
+  font-size: 48px;
+  font-weight: 800;
+  color: @accent_bg_color;
+}
+
+/* Hint placed next to a readout. */
+.result-caption {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.tap-btn {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Calculator page padding, inside AdwClamp. */
+.main-container {
+  margin: 24px 18px;
+}
+
+/* One-shot animations; src/animations.py clears the class after 150ms,
+   so durations here must stay below that. */
+
+@keyframes tap-pulse {
+  from {
+    transform: scale(0.94);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.tap-btn.pulse {
+  animation: tap-pulse 120ms ease-out;
+}
+
+@keyframes value-pop {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.value-changed {
+  animation: value-pop 120ms ease-out;
+}

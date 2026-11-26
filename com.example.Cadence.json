@@ -1,0 +1,42 @@
+{
+    "app-id": "com.example.Cadence",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "51",
+    "sdk": "org.gnome.Sdk",
+    "command": "cadence",
+    "finish-args": [
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--device=dri"
+    ],
+    "cleanup": [
+        "/include",
+        "/lib/pkgconfig",
+        "/man",
+        "/share/doc",
+        "/share/gtk-doc",
+        "/share/man",
+        "/share/pkgconfig",
+        "/share/aclocal",
+        "*.la",
+        "*.pyc",
+        "*.pyo"
+    ],
+    "modules": [
+        {
+            "name": "cadence",
+            "buildsystem": "meson",
+            "config-opts": [
+                "-Dprofile=default"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://github.com/USERNAME/cadence.git",
+                    "tag": "v0.1.0"
+                }
+            ]
+        }
+    ]
+}

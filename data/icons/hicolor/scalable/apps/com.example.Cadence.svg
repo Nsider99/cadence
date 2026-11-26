@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cadence app icon.
+
+  The artwork is laid out around a 104x104 tile centred on (72, 80) and the
+  outer group maps that onto the 128x128 icon grid, scaling it slightly so the
+  overhanging ruler still fits inside the canvas. Keep the canvas square
+  (width == height) and the art centred: GNOME scales the drawing to fit the
+  icon slot, so an off-centre canvas makes the icon look crooked.
+
+  There is deliberately no transform-origin / transform-box anywhere: librsvg
+  (GTK, GNOME Shell, Flathub) ignores transform-origin on the transform
+  attribute while Boxy SVG honours it, so those properties make the icon look
+  different in the editor and in the app. Every origin is pre-multiplied into
+  the matrices: translate(64 64) scale(0.94) translate(-72 -80).
+
+  The Adwaita template guides (dashed alignment aids, the "Hicolor"/"Symbolic"
+  labels and the 16x16 symbolic cell) are kept in #template-guides so the
+  artwork can still be checked and the symbolic icon drawn in the same
+  document. That group is display="none": librsvg skips it entirely, so the
+  guides never end up in the rendered icon, but Boxy still lists the layers and
+  you can switch them on while drawing. Keep it hidden when you save.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com"
+     width="128" height="128" viewBox="0 0 128 128">
+  <title>Cadence</title>
+  <defs>
+  <pattern x="0" y="0" width="25" height="25" patternUnits="userSpaceOnUse" viewBox="0 0 100 100" id="pattern-0" bx:pinned="true">
+        <rect x="-11.243" y="-11.759" width="121.021" height="117.635" style="stroke: rgb(0, 0, 0); fill: rgb(255, 211, 0); stroke-width: 0px;"/>
+        <path style="fill: black;" d="M 10 0 H 20 A 0 0 0 0 1 20 0 V 47.76 A 5 5 0 0 1 15 52.76 H 15 A 5 5 0 0 1 10 47.76 V 0 A 0 0 0 0 1 10 0 Z" bx:shape="rect 10 0 10 52.76 0 0 0 0 0 0 0 5 5 0 5 5 2@440c6486"/>
+        <path style="fill: black; stroke-width: 1;" d="M 30 0 H 40 A 0 0 0 0 1 40 0 V 47.76 A 5 5 0 0 1 35 52.76 H 35 A 5 5 0 0 1 30 47.76 V 0 A 0 0 0 0 1 30 0 Z" bx:shape="rect 30 0 10 52.76 0 0 0 0 0 0 0 5 5 0 5 5 2@e6f1927a"/>
+        <path style="fill: black; stroke-width: 1;" d="M 50 0 H 60 A 0 0 0 0 1 60 0 V 47.76 A 5 5 0 0 1 55 52.76 H 55 A 5 5 0 0 1 50 47.76 V 0 A 0 0 0 0 1 50 0 Z" bx:shape="rect 50 0 10 52.76 0 0 0 0 0 0 0 5 5 0 5 5 2@37811eae"/>
+        <path style="fill: black; stroke-width: 1;" d="M 70 0 H 80 A 0 0 0 0 1 80 0 V 47.76 A 5 5 0 0 1 75 52.76 H 75 A 5 5 0 0 1 70 47.76 V 0 A 0 0 0 0 1 70 0 Z" bx:shape="rect 70 0 10 52.76 0 0 0 0 0 0 0 5 5 0 5 5 2@83764d7a"/>
+        <path style="fill: black; stroke-width: 1;" d="M 90 0 H 100 A 0 0 0 0 1 100 0 V 66.083 A 5 5 0 0 1 95 71.083 H 95 A 5 5 0 0 1 90 66.083 V 0 A 0 0 0 0 1 90 0 Z" bx:shape="rect 90 0 10 71.083 0 0 0 0 0 0 0 5 5 0 5 5 2@3923cc78"/>
+      </pattern>
+  <pattern id="pattern-0-0" href="#pattern-0" patternTransform="matrix(0.497506, 0.001804, -0.006206, 1.691593, 73.318253, 116.984607)"/>
+  <filter id="gaussian-blur-filter-0" bx:preset="gaussian-blur 1 1.1" color-interpolation-filters="sRGB" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="1.1 1.1" edgeMode="none"/>
+      </filter>
+  <!-- Horizontal version of the tile-edge gradient. The original was a
+       userSpaceOnUse gradient running along y=132 from x=20 to x=124, i.e.
+       exactly the tile width, so the objectBoundingBox form below is identical. -->
+  <linearGradient id="tile-edge" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0" stop-color="#af2020"/>
+        <stop offset="0.039" stop-color="#e92626"/>
+        <stop offset="0.077" stop-color="#ac2322"/>
+        <stop offset="0.923" stop-color="#b01f1f"/>
+        <stop offset="0.962" stop-color="#e92626"/>
+        <stop offset="1" stop-color="#ae2121"/>
+      </linearGradient>
+  </defs>
+
+  <g id="artwork" transform="translate(64 64) scale(0.94) translate(-72 -80)">
+    <!-- Tile: 104x104 silhouette centred on (72, 80) in drawing space.
+         The front face is 104x100 and sits on top of an identical rect that is
+         shifted down 4 units, so only its bottom strip shows: that darker
+         gradient lip is the extruded "3D" bottom edge. -->
+    <rect id="tile-edge" x="20" y="32" width="104" height="100" rx="8" ry="8" fill="url(#tile-edge)"/>
+    <rect id="tile" x="20" y="28" width="104" height="100" rx="8" ry="8" fill="#e92626"/>
+
+    <!-- Equaliser bars; matrix carries the 1.1286 x 1.2 scale about the tile centre -->
+    <g id="bars" fill="#ffffff" transform="matrix(1.128571 0 0 1.2 -1.36 17.6)">
+      <rect x="30" y="42" width="6" height="20" rx="3"/>
+      <rect x="38" y="28" width="6" height="46" rx="3"/>
+      <rect x="46" y="32.574" width="6" height="39" rx="3"/>
+      <rect x="54" y="40" width="6" height="25" rx="3"/>
+      <rect x="62" y="32" width="6" height="40" rx="3"/>
+      <rect x="70" y="42" width="6" height="21" rx="3"/>
+      <rect x="78" y="27" width="6" height="50" rx="3"/>
+      <rect x="86" y="36" width="6" height="32" rx="3"/>
+      <rect x="94" y="42" width="6" height="20" rx="3"/>
+    </g>
+
+    <!-- Soft shadow under the ruler -->
+    <rect id="ruler-shadow" x="20.245" y="40.058" width="105.263" height="5.694" rx="0.647" ry="0.647"
+          transform="matrix(0.984793 -0.17373 0.073587 1.00246 -3.1032 82.6234)"
+          fill="#000000" fill-opacity="0.76" opacity="0.39" filter="url(#gaussian-blur-filter-0)"/>
+
+    <!-- Ruler -->
+    <rect id="ruler" x="23.619" y="132.987" width="122.811" height="18.903" rx="3.156" ry="3.156"
+          transform="matrix(0.984816 -0.173603 0.07346 1.002469 -19.364 -25.202)"
+          fill="url(#pattern-0-0)"/>
+
+  </g>
+
+  <!-- Design aids, kept in the document but never rendered: display="none" is
+       skipped by librsvg (GTK, GNOME Shell, Flathub), so nothing here reaches
+       the icon, while Boxy still lists the layers and you can switch them on to
+       check alignment or to draw the symbolic icon in the 16x16 cell.
+       Use display/hide, not visibility:hidden: a child that sets
+       visibility:visible overrides an inherited hidden value, which is how the
+       guides used to leak into the exported icon. -->
+  <g id="template-guides" display="none">
+    <!-- Adwaita size/safe-area aids, in the same drawing space as the artwork,
+         so they line up with the tile when switched on. -->
+    <g id="guide-sizes" transform="translate(64 64) scale(0.94) translate(-72 -80)">
+      <g id="guide-shapes" transform="matrix(1 0 0 1 8 -156)" fill="none" stroke="#000000"
+         stroke-width="0.99" stroke-dasharray="0.99 0.99">
+        <circle id="guide-circle" cx="64" cy="236" r="59.504131" opacity="0.1"/>
+        <rect id="guide-safe-v" x="20.495007" y="180.49496" width="87.009987" height="111.01005"
+              rx="8.701004" ry="7.9292889" opacity="0.1"/>
+        <rect id="guide-cell" x="12.495266" y="184.49524" width="103.00952" height="103.00952"
+              rx="7.9238095" ry="7.9238095" opacity="0.1"/>
+        <rect id="guide-safe-h" x="8.4950066" y="200.49496" width="111.01004" height="87.010048"
+              rx="7.9292889" ry="8.701005" opacity="0.1"/>
+        <path id="guide-baseline" d="M 0 289 H 128" stroke="#62a0ea" stroke-width="2" stroke-dasharray="none"/>
+      </g>
+    </g>
+    <!-- Caveat: the tile is 104 units on a 128 canvas, so the safe-area aids do
+         not sit exactly on the 96-unit Adwaita content box; they are alignment
+         aids taken from the template page, not a spec check. -->
+    <text id="label-hicolor" x="2" y="134" font-family="Cantarell" font-size="4" font-weight="bold" fill="#000000">Hicolor</text>
+    <!-- Symbolic cell: true 16x16 at 1:1, placed outside the canvas so it stays
+         clipped even if it is left visible by accident. It previews the shipped
+         symbolic icon; the artwork lives in
+         hicolor/symbolic/apps/com.example.Cadence-symbolic.svg (16x16, Grappa),
+         which stays the source of truth - re-copy it here if it is redrawn. -->
+    <g id="symbolic-cell" transform="matrix(1 0 0 1 136 8)">
+      <rect id="symbolic-swatch" x="0" y="0" width="16" height="16" fill="#f0f0f0"/>
+      <g id="symbolic-preview" fill="none" stroke="#000000" stroke-linecap="butt" stroke-linejoin="round">
+        <path id="symbolic-detail" stroke-width="1"
+              d="M 4.96703 10.4464 L 2.84571 8.32503 M 7.08835 9.73924 L 4.25992 6.91081 M 7.79545 7.61792 L 5.67413 5.4966 M 9.91677 6.91081 L 7.08835 4.08239 M 10.6239 4.78949 L 8.50256 2.66817"/>
+        <path id="symbolic-ruler" stroke-width="2"
+              d="M 6.22811 14.6012 L 14.7134 6.11588 C 15.1039 5.72536, 15.1039 5.09219, 14.7134 4.70167 L 11.2983 1.28661 C 10.9078 0.896089, 10.2746 0.896088, 9.88412 1.28661 L 1.39884 9.77189 C 1.00831 10.1624, 1.00831 10.7956, 1.39884 11.1861 L 4.81389 14.6012 C 5.20442 14.9917, 5.83758 14.9917, 6.22811 14.6012 Z"/>
+      </g>
+      <rect id="symbolic-outline" x="0" y="0" width="16" height="16" fill="none" stroke="#9a9996"
+            stroke-width="0.5" stroke-dasharray="1 1"/>
+      <text id="label-symbolic" x="0" y="-2" font-family="Cantarell" font-size="4" font-weight="bold" fill="#000000">Symbolic</text>
+    </g>
+  </g>
+</svg>

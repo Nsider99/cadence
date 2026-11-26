@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Meson / ninja
+build/
+build-*/
+_build/
+_build-*/
+
+# Flatpak
+.flatpak-builder/
+build-dir/
+repo/
+*.flatpak
+
+# Editor and backup files
+*~
+*.swp
+
+# Generated translation template
+po/*.pot

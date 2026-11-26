@@ -1,0 +1,10 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/com.example.Cadence.desktop.in
+data/com.example.Cadence.metainfo.xml.in
+data/com.example.Cadence.gschema.xml
+src/main.py
+src/shortcuts-dialog.ui
+src/tapper.py
+src/window.py
+src/window.ui

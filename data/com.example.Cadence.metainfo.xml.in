@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.example.Cadence</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Cadence</name>
+  <summary>BPM tapper and pitch-to-tempo calculator</summary>
+  <description>
+    <p>Cadence is a utility for musicians and producers. It includes a BPM tapper and a pitch-to-tempo calculator in a Libadwaita interface.</p>
+  </description>
+  <developer id="com.example">
+    <name>Nikos</name>
+  </developer>
+  <url type="homepage">https://example.org</url>
+  <url type="bugtracker">https://example.org/issues</url>
+  <translation type="gettext">cadence</translation>
+  <launchable type="desktop-id">com.example.Cadence.desktop</launchable>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="0.1.0" date="2026-11-13">
+      <description>
+        <p>Initial release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

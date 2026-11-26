@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.7"/>
+  <template class="CadenceWindow" parent="AdwApplicationWindow">
+    <property name="title">Cadence</property>
+    <property name="default-width">350</property>
+    <property name="default-height">400</property>
+    <property name="content">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="AdwHeaderBar">
+            <style>
+              <class name="flat"/>
+            </style>
+            <child type="start">
+              <object class="GtkMenuButton" id="app_menu_button">
+                <property name="icon-name">open-menu-symbolic</property>
+                <property name="tooltip-text">Main Menu</property>
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="halign">center</property>
+            <property name="margin-start">20</property>
+            <property name="margin-end">20</property>
+            <property name="margin-top">12</property>
+            <property name="margin-bottom">6</property>
+            <child>
+              <object class="AdwInlineViewSwitcher" id="switcher">
+                <property name="stack">stack</property>
+                <property name="display-mode">labels</property>
+                <style>
+                  <class name="flat"/>
+                </style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwToastOverlay" id="toast_overlay">
+            <property name="vexpand">True</property>
+            <property name="child">
+              <object class="AdwViewStack" id="stack">
+                <child>
+                  <object class="AdwViewStackPage">
+                    <property name="name">tapper</property>
+                    <property name="title" translatable="yes">BPM Tapper</property>
+                    <property name="child">
+                      <object class="GtkBox" id="tapper_container">
+                        <property name="orientation">vertical</property>
+                        <property name="hexpand">True</property>
+                        <property name="vexpand">True</property>
+                        <property name="halign">center</property>
+                        <property name="valign">center</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+                <child>
+                  <object class="AdwViewStackPage">
+                    <property name="name">calculator</property>
+                    <property name="title" translatable="yes">Calculator</property>
+                    <property name="child">
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="vexpand">True</property>
+                        <property name="valign">center</property>
+                        <child>
+                          <object class="AdwClamp">
+                            <property name="maximum-size">400</property>
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <property name="spacing">24</property>
+                                <style>
+                                  <class name="main-container"/>
+                                </style>
+                                <child>
+                                  <object class="AdwPreferencesGroup">
+                                    <property name="title" translatable="yes">Pitch to Tempo</property>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Original BPM</property>
+                                        <child type="suffix">
+                                          <object class="GtkSpinButton" id="bpm_spin">
+                                            <property name="adjustment">
+                                              <object class="GtkAdjustment">
+                                                <property name="lower">1</property>
+                                                <property name="upper">1000</property>
+                                                <property name="step-increment">1</property>
+                                                <property name="value">120</property>
+                                              </object>
+                                            </property>
+                                            <property name="valign">center</property>
+                                            <property name="width-chars">6</property>
+                                            <signal name="value-changed" handler="on_input_changed"/>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Pitch Change (Semitones)</property>
+                                        <child type="suffix">
+                                          <object class="GtkSpinButton" id="pitch_spin">
+                                            <property name="adjustment">
+                                              <object class="GtkAdjustment">
+                                                <property name="lower">-24</property>
+                                                <property name="upper">24</property>
+                                                <property name="step-increment">1</property>
+                                                <property name="value">0</property>
+                                              </object>
+                                            </property>
+                                            <property name="valign">center</property>
+                                            <property name="width-chars">6</property>
+                                            <signal name="value-changed" handler="on_input_changed"/>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwPreferencesGroup">
+                                    <property name="title" translatable="yes">New BPM</property>
+                                    <child>
+                                      <object class="GtkBox">
+                                        <property name="orientation">vertical</property>
+                                        <property name="spacing">6</property>
+                                        <property name="halign">center</property>
+                                        <child>
+                                          <object class="GtkLabel" id="result_label">
+                                            <property name="label">120.000</property>
+                                            <style>
+                                              <class name="result-label"/>
+                                            </style>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="GtkLabel">
+                                            <property name="label" translatable="yes">Double-click to copy to clipboard</property>
+                                            <style>
+                                              <class name="result-caption"/>
+                                            </style>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+</interface>
