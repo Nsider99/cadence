@@ -33,7 +33,7 @@
             "sources": [
                 {
                     "type": "git",
-                    "url": "https://github.com/USERNAME/cadence.git",
+                    "url": "https://github.com/Nsider99/cadence.git",
                     "tag": "v0.1.0"
                 }
             ]
