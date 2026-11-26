@@ -1,8 +1,8 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
-data/com.example.Cadence.desktop.in
-data/com.example.Cadence.metainfo.xml.in
-data/com.example.Cadence.gschema.xml
+data/io.github.nsider99.Cadence.desktop.in
+data/io.github.nsider99.Cadence.metainfo.xml.in
+data/io.github.nsider99.Cadence.gschema.xml
 src/main.py
 src/shortcuts-dialog.ui
 src/tapper.py

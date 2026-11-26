@@ -24,8 +24,8 @@ cadence
 
 ```sh
 flatpak install flathub org.gnome.Sdk//51 org.gnome.Platform//51
-flatpak-builder --user --install --force-clean build-flatpak com.example.Cadence.json
-flatpak run com.example.Cadence
+flatpak-builder --user --install --force-clean build-flatpak io.github.nsider99.Cadence.json
+flatpak run io.github.nsider99.Cadence
 ```
 
 The manifest builds the `v0.1.0` tag of the upstream repository, so push that tag
@@ -34,12 +34,11 @@ before building. For local development, replace the source with
 
 ## Publishing checklist
 
-- Pick an app ID you own, e.g. `io.github.<username>.Cadence`, and replace the old one
-  (`grep -rl com.example.Cadence . | xargs sed -i 's/com\.example\.Cadence/io.github.<username>.Cadence/g'`),
-  then rename the files in `data/` that carry the ID in their name.
-- Update `PROJECT_URL` / `ISSUE_URL` in `src/main.py`, the URLs in the metainfo file,
-  and the git URL in the manifest.
-- Add screenshots to the metainfo file and bump the `<releases>` entry for each tag.
+- The app ID is `io.github.nsider99.Cadence` — keep the file names in `data/` in sync if
+  it ever changes.
+- For each release: bump the version in `meson.build`, add a `<release>` entry to the
+  metainfo file, tag the commit, and push the tag — the Flatpak manifest builds that tag.
+- Add screenshots to the metainfo file.
 
 ## License
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="cadence">
-  <schema id="com.example.Cadence" path="/com/example/Cadence/">
+  <schema id="io.github.nsider99.Cadence" path="/io/github/nsider99/Cadence/">
     <key name="color-scheme" type="s">
       <default>'system'</default>
       <summary>Preferred color scheme</summary>

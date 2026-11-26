@@ -1,4 +1,4 @@
-application_id = 'com.example.Cadence'
+application_id = 'io.github.nsider99.Cadence'
 
 scalable_dir = 'hicolor' / 'scalable' / 'apps'
 install_data(

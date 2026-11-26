@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.example.Cadence</id>
+  <id>io.github.nsider99.Cadence</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Cadence</name>
@@ -8,13 +8,13 @@
   <description>
     <p>Cadence is a utility for musicians and producers. It includes a BPM tapper and a pitch-to-tempo calculator in a Libadwaita interface.</p>
   </description>
-  <developer id="com.example">
+  <developer id="io.github.nsider99">
     <name>Nikos</name>
   </developer>
-  <url type="homepage">https://example.org</url>
-  <url type="bugtracker">https://example.org/issues</url>
+  <url type="homepage">https://github.com/Nsider99/cadence</url>
+  <url type="bugtracker">https://github.com/Nsider99/cadence/issues</url>
   <translation type="gettext">cadence</translation>
-  <launchable type="desktop-id">com.example.Cadence.desktop</launchable>
+  <launchable type="desktop-id">io.github.nsider99.Cadence.desktop</launchable>
   <categories>
     <category>Utility</category>
   </categories>

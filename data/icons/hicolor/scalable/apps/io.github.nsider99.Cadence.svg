@@ -113,7 +113,7 @@
     <!-- Symbolic cell: true 16x16 at 1:1, placed outside the canvas so it stays
          clipped even if it is left visible by accident. It previews the shipped
          symbolic icon; the artwork lives in
-         hicolor/symbolic/apps/com.example.Cadence-symbolic.svg (16x16, Grappa),
+         hicolor/symbolic/apps/io.github.nsider99.Cadence-symbolic.svg (16x16, Grappa),
          which stays the source of truth - re-copy it here if it is redrawn. -->
     <g id="symbolic-cell" transform="matrix(1 0 0 1 136 8)">
       <rect id="symbolic-swatch" x="0" y="0" width="16" height="16" fill="#f0f0f0"/>

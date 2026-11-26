@@ -2,7 +2,7 @@
 Name=Cadence
 Comment=Tap a tempo and convert pitch shifts to BPM
 Exec=cadence
-Icon=com.example.Cadence
+Icon=io.github.nsider99.Cadence
 Terminal=false
 Type=Application
 Categories=Utility;

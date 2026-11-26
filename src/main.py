@@ -13,15 +13,14 @@ from gi.repository import Adw, Gdk, Gio, Gtk
 
 from .window import CadenceWindow
 
-APP_ID = "com.example.Cadence"
+APP_ID = "io.github.nsider99.Cadence"
 APP_NAME = "Cadence"
-CSS_RESOURCE_PATH = "/com/example/Cadence/style.css"
+CSS_RESOURCE_PATH = "/io/github/nsider99/Cadence/style.css"
 
 COLOR_SCHEMES = ("system", "light", "dark")
 
-# TODO: point these at the real repository before publishing.
-PROJECT_URL = "https://example.org"
-ISSUE_URL = "https://example.org/issues"
+PROJECT_URL = "https://github.com/Nsider99/cadence"
+ISSUE_URL = "https://github.com/Nsider99/cadence/issues"
 
 
 class CadenceApp(Adw.Application):
@@ -191,7 +190,7 @@ class CadenceApp(Adw.Application):
 
     def create_shortcuts_window(self):
         builder = Gtk.Builder.new_from_resource(
-            "/com/example/Cadence/shortcuts-dialog.ui"
+            "/io/github/nsider99/Cadence/shortcuts-dialog.ui"
         )
         shortcuts_window = builder.get_object("shortcuts_window")
         shortcuts_window.set_application(self)

@@ -14,7 +14,7 @@ from .engine import calculate_new_bpm
 from .tapper import BpmTapper
 
 
-@Gtk.Template(resource_path="/com/example/Cadence/window.ui")
+@Gtk.Template(resource_path="/io/github/nsider99/Cadence/window.ui")
 class CadenceWindow(Adw.ApplicationWindow):
     __gtype_name__ = "CadenceWindow"
 
