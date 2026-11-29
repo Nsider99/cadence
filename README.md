@@ -18,7 +18,7 @@ Every tagged release publishes a self-contained `.flatpak` on the
 [releases page](https://github.com/Nsider99/cadence/releases):
 
 ```sh
-flatpak install --user ./cadence-0.1.0.flatpak
+flatpak install --user ./cadence-0.1.1.flatpak
 flatpak run io.github.nsider99.Cadence
 ```
 
@@ -48,8 +48,8 @@ are relative:
 
 ```sh
 flatpak install flathub org.gnome.Sdk//51 org.gnome.Platform//51
-./build-bundle.sh                              # -> cadence-0.1.0.flatpak
-flatpak install --user ./cadence-0.1.0.flatpak
+./build-bundle.sh                              # -> cadence-0.1.1.flatpak
+flatpak install --user ./cadence-0.1.1.flatpak
 ```
 
 The script takes the version from `meson.build` (override with
@@ -57,7 +57,7 @@ The script takes the version from `meson.build` (override with
 records Flathub as the bundle's runtime source so `flatpak install` can resolve the GNOME
 runtime by itself. It needs the GNOME SDK, plus either `flatpak-builder` or the Flathub
 app `org.flatpak.Builder`, which the script falls back to.
-The manifest builds the `v0.1.0` tag of the upstream repository, so tag and push the
+The manifest builds the `v0.1.1` tag of the upstream repository, so tag and push the
 release commit before building. For a development build of the working tree, replace the
 manifest source with `{"type": "dir", "path": "."}` and run
 `flatpak-builder --user --install --force-clean --default-branch=stable build-flatpak
