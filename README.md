@@ -10,6 +10,11 @@ A small libadwaita app for musicians: tap a tempo, or convert a pitch shift into
 - Syncs the tapped BPM into the calculator, remembers window size, follows the system theme.
 - Keyboard shortcuts for everything (`Ctrl+K` lists them).
 
+<p align="center">
+  <img src="data/screenshots/tapper-light.png" width="49%" alt="BPM tapper in the light style">
+  <img src="data/screenshots/calculator-dark.png" width="49%" alt="Pitch-to-tempo calculator in the dark style">
+</p>
+
 ## Install
 
 ### Released bundle
@@ -64,14 +69,6 @@ manifest source with `{"type": "dir", "path": "."}` and run
 io.github.nsider99.Cadence.json` (the explicit `--default-branch=stable` keeps the ref
 matching the released one; otherwise the build lands on a branch named after the app ID);
 `flatpak run io.github.nsider99.Cadence` then starts it from `stable`.
-
-## Publishing checklist
-
-- The app ID is `io.github.nsider99.Cadence` — keep the file names in `data/` in sync if
-  it ever changes.
-- For each release: bump the version in `meson.build`, add a `<release>` entry to the
-  metainfo file, tag the commit, and push the tag — the Flatpak manifest builds that tag.
-- Keep the screenshots in `data/screenshots/` in sync with the URLs in the metainfo file.
 
 ## License
 
