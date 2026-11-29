@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and validate
+    runs-on: ubuntu-latest
+    container:
+      # Same GNOME SDK generation the Flatpak manifest builds against.
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: meson setup _build --prefix=/app
+
+      - name: Compile
+        run: meson compile -C _build
+
+      - name: Validate desktop file, metainfo and GSettings schema
+        run: meson test -C _build --print-errorlogs
