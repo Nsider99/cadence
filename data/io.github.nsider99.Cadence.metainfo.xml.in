@@ -8,6 +8,24 @@
   <description>
     <p>Cadence is a utility for musicians and producers. It includes a BPM tapper and a pitch-to-tempo calculator in a Libadwaita interface.</p>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Tap along to a song to work out its tempo</caption>
+      <image>https://raw.githubusercontent.com/Nsider99/cadence/v0.1.1/data/screenshots/tapper-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Convert a pitch shift in semitones into a new tempo</caption>
+      <image>https://raw.githubusercontent.com/Nsider99/cadence/v0.1.1/data/screenshots/calculator-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Tapping a tempo in the dark style</caption>
+      <image>https://raw.githubusercontent.com/Nsider99/cadence/v0.1.1/data/screenshots/tapper-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The pitch-to-tempo calculator in the dark style</caption>
+      <image>https://raw.githubusercontent.com/Nsider99/cadence/v0.1.1/data/screenshots/calculator-dark.png</image>
+    </screenshot>
+  </screenshots>
   <developer id="io.github.nsider99">
     <name>Nikos</name>
   </developer>

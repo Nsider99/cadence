@@ -71,7 +71,7 @@ matching the released one; otherwise the build lands on a branch named after the
   it ever changes.
 - For each release: bump the version in `meson.build`, add a `<release>` entry to the
   metainfo file, tag the commit, and push the tag — the Flatpak manifest builds that tag.
-- Add screenshots to the metainfo file.
+- Keep the screenshots in `data/screenshots/` in sync with the URLs in the metainfo file.
 
 ## License
 
